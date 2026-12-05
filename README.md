@@ -111,8 +111,16 @@ Die Programmdateien für Windows und macOS baut GitHub Actions bei jedem Version
 © 2026 Peter Meurer. Freie Software unter der **GNU General Public License, Version 3 oder später**
 (`GPL-3.0-or-later`), siehe [LICENSE](LICENSE).
 
-Dieses Programm wird ohne jede Gewährleistung bereitgestellt. Die Nutzung erfolgt auf eigene Verantwortung,
-der Autor übernimmt keine Haftung für Schäden, Datenverluste oder Fehlinterpretationen der Ergebnisse.
+## ⚠️ Haftungsausschluss
+
+Dieses Programm wird **ohne jede Gewährleistung** bereitgestellt – auch ohne die stillschweigende
+Gewährleistung der Marktreife oder der Eignung für einen bestimmten Zweck (siehe GPL, Abschnitte 15 und 16).
+Die Nutzung erfolgt **auf eigene Verantwortung**. Der Autor übernimmt, soweit gesetzlich zulässig, keine
+Haftung für Schäden, Datenverluste, fehlerhafte Reparaturen oder Fehlinterpretationen der Ergebnisse.
+
+Die automatische Analyse ist eine Hilfe und kann irren oder Fehler übersehen. Bitte Ergebnisse vor der
+Weiterverwendung prüfen (z. B. anhand des Protokolls) und Originaldateien gesondert sichern. Das Programm
+überschreibt das Original nur auf ausdrückliche Nachfrage und legt dann vorher eine Sicherungskopie an.
 
 ## ☕ Unterstützung
 

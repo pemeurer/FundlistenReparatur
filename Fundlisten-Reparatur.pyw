@@ -30,7 +30,7 @@ import fl_theme as T  # noqa: E402
 from openpyxl.utils import get_column_letter  # noqa: E402
 
 APP = "Fundlisten-Reparatur"
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 AUTHOR = "Peter Meurer"
 COPYRIGHT = f"© 2026 {AUTHOR}"
 LICENSE_NAME = "GPL-3.0-or-later"
@@ -43,10 +43,13 @@ Dieses Programm ist freie Software: Sie können es unter den Bedingungen der GNU
 Public License, wie von der Free Software Foundation veröffentlicht, weitergeben und/oder
 verändern, entweder gemäß Version 3 der Lizenz oder (nach Ihrer Wahl) jeder späteren Version.
 
+HAFTUNGSAUSSCHLUSS
 Dieses Programm wird in der Hoffnung bereitgestellt, dass es nützlich ist, aber OHNE JEDE
-GEWÄHRLEISTUNG – sogar ohne die implizite Gewährleistung der MARKTFÄHIGKEIT oder der
-EIGNUNG FÜR EINEN BESTIMMTEN ZWECK. Die Nutzung erfolgt auf eigene Verantwortung; der Autor
-übernimmt keine Haftung für Schäden, Datenverluste oder Fehlinterpretationen.
+GEWÄHRLEISTUNG – sogar ohne die implizite Gewährleistung der MARKTFÄHIGKEIT oder der EIGNUNG
+FÜR EINEN BESTIMMTEN ZWECK. Die Nutzung erfolgt auf eigene Verantwortung. Der Autor übernimmt
+keine Haftung für Schäden, Datenverluste, fehlerhafte Reparaturen oder Fehlinterpretationen der
+Ergebnisse, soweit gesetzlich zulässig. Die automatische Analyse kann irren: Ergebnisse bitte vor
+der Weiterverwendung prüfen (Protokoll-CSV) und Originaldateien gesondert sichern.
 
 Den vollständigen Lizenztext finden Sie in der Datei LICENSE oder unter
 https://www.gnu.org/licenses/gpl-3.0.html
@@ -315,7 +318,7 @@ class App(tk.Tk):
         self.prog = ttk.Progressbar(sb, mode="indeterminate", length=180)
         self.lbl_status = ttk.Label(sb, text="Bereit.", style="Sub.TLabel")
         self.lbl_status.pack(side="left")
-        ttk.Label(sb, text=f"{COPYRIGHT} · Freie Software ({LICENSE_NAME}) · v{VERSION}",
+        ttk.Label(sb, text=f"{COPYRIGHT} · Freie Software ({LICENSE_NAME}) · Keine Gewährleistung · v{VERSION}",
                   style="Sub.TLabel").pack(side="right", padx=(0, 12))
         self._filter_job = None
 

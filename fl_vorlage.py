@@ -886,6 +886,12 @@ def build_anleitung(wb, notes):
                       "Programm „Fundlisten-Reparatur“.")
     for n in notes:
         line("Geändert gegenüber dem Original", n, height=24)
+    gap()
+    line("Haftungsausschluss", fb=h2)
+    line("", "Die automatische Prüfung ist eine Hilfe und kann irren oder Fehler übersehen. Ohne jede "
+             "Gewährleistung; Nutzung auf eigene Verantwortung. Keine Haftung für Schäden, Datenverluste oder "
+             "Fehlinterpretationen, soweit gesetzlich zulässig. Erstellt mit „Fundlisten-Reparatur“ "
+             "(GPL-3.0-or-later).", height=36)
     ws.sheet_properties.tabColor = "1A73E8"
     return ws
 

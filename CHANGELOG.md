@@ -1,5 +1,8 @@
 # Änderungen
 
+## 1.2.1 – 2026-12-05
+- Haftungsausschluss in README, Info-Dialog, Statuszeile und Vorlagen-Anleitung
+
 ## 1.2.0 – 2026-12-05
 - Export ohne Reparatur: Befunde nur farbig markieren (grün = repariert, hellrot = Fehler offen,
   pfirsich = Hinweis) – kombinierbar mit allen, einzelnen oder gar keinen Reparaturen

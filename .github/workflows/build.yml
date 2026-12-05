@@ -1,0 +1,81 @@
+name: Tests und Programmdateien
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl pytest
+      - run: pytest -q
+
+  build:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            asset: Fundlisten-Reparatur-Windows.zip
+          - os: macos-latest
+            asset: Fundlisten-Reparatur-macOS-AppleSilicon.zip
+          - os: macos-15-intel
+            asset: Fundlisten-Reparatur-macOS-Intel.zip
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl pyinstaller
+      - name: Windows-Programm bauen
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --onefile --windowed --name Fundlisten-Reparatur `
+            --exclude-module numpy --exclude-module pandas --exclude-module PIL --exclude-module lxml `
+            Fundlisten-Reparatur.pyw
+          New-Item -ItemType Directory pkg | Out-Null
+          Copy-Item dist/Fundlisten-Reparatur.exe, LICENSE, README.md pkg/
+          Copy-Item beispiele pkg/beispiele -Recurse
+          Compress-Archive pkg/* ${{ matrix.asset }}
+      - name: macOS-App bauen
+        if: runner.os == 'macOS'
+        run: |
+          pyinstaller --noconfirm --windowed --name Fundlisten-Reparatur \
+            --osx-bundle-identifier de.pemeurer.fundlistenreparatur \
+            --exclude-module numpy --exclude-module pandas --exclude-module PIL --exclude-module lxml \
+            Fundlisten-Reparatur.pyw
+          mkdir pkg
+          cp -R dist/Fundlisten-Reparatur.app LICENSE README.md beispiele pkg/
+          cd pkg && ditto -c -k --sequesterRsrc . ../${{ matrix.asset }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: ${{ matrix.asset }}
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: assets/*
+          generate_release_notes: true

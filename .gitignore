@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.spec
+
+# Editoren & Betriebssystem
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
+
+# Echte Fundlisten und Ausgaben nie versehentlich veröffentlichen –
+# erlaubt sind nur die fiktiven Beispiele.
+*.xlsx
+*.xlsm
+*.csv
+!beispiele/**
